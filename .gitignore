@@ -1,0 +1,12 @@
+node_modules/
+.next/
+out/
+tmp/
+*.tsbuildinfo
+.DS_Store
+.env*
+!.env.example
+*.log
+
+# Netlify checkout-local linkage and build state
+.netlify/

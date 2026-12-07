@@ -2,9 +2,9 @@
 
 ## Result
 
-Source and production-export checks pass. The repository is suitable for a first GitHub source commit after the owner reviews the public resume and excludes local agent memory. This is not a complete browser or public-deployment sign-off.
+Source and production-export checks pass. The owner explicitly approved public publication of the current resume (including phone) and original photo. GitHub source publication and Netlify CLI production deployment succeeded. This is not a complete browser visual sign-off.
 
-Git was initialized for the owner-authorized GitHub publication. Local project memory is excluded through `.git/info/exclude`; commit author uses the owner’s GitHub noreply email. Publication status is recorded in project context after verification.
+Git was initialized for the owner-authorized GitHub publication. Local project memory is excluded through `.git/info/exclude`; commit author uses the owner’s GitHub noreply email. Source: https://github.com/girendra003/portfolio. Live site: https://girendra-sinsinwar.netlify.app.
 
 ## Verified in this review
 
@@ -36,13 +36,17 @@ The browser provider returned “The browser access host is unavailable.” Prev
 - WebGL appearance, pause/resume, context loss and reduced-motion behavior at runtime.
 - Browser console errors, layout shifts and loading timings.
 - Browser download activation and external social destination behavior (URL values were verified).
-- Deployed canonical/social previews, as a deployment origin is not configured.
+- Social-platform preview rendering (deployed canonical and image URL values are verified).
 - Lighthouse scores; CLI unavailable. Original targets remain unmeasured.
 
 ## GitHub and launch handoff
 
-1. Before staging the first commit, initialize Git and add `docs/PROJECT_CONTEXT.md` to the repository-local `.git/info/exclude`. Do not put personal memory exclusions in shared `.gitignore`.
+1. GitHub publication is complete. Project memory remains excluded locally; preserve that exclusion in new checkouts before staging personal context.
 2. Review the supplied resume: its phone number remains in the downloadable PDF, although page content omits it. Original source files in `resources/` are also visible if committed to a public repository.
-3. Set `NEXT_PUBLIC_SITE_URL` to the real public HTTPS origin and rebuild before deployment. Empty local builds intentionally omit canonical/social-image URLs.
+3. Production `NEXT_PUBLIC_SITE_URL` is configured as `https://girendra-sinsinwar.netlify.app`; local builds without it intentionally omit canonical/social-image URLs.
 4. The current configuration deploys at a domain root. GitHub Pages repository subpaths require `basePath` and root-relative asset changes; source publication on GitHub itself does not require GitHub Pages hosting.
 5. Complete desktop/mobile browser QA and Lighthouse on the final host before treating the website as launch-verified.
+
+## Published release
+
+Public repository: https://github.com/girendra003/portfolio. Netlify project: girendra-sinsinwar. Initial deployment used the validated static export via CLI; GitHub-triggered automatic builds are not connected. Live HTTP verification covers page, assets/fonts, portrait variants, favicon, social artwork, canonical/share URL values and resume byte integrity. Full browser interactions and Lighthouse remain unverified.

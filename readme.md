@@ -4,7 +4,7 @@
 
 My personal portfolio showcases account onboarding, event-processing pipelines, search infrastructure, and engineering work at PACE Stock Broking Services. It combines a premium dark interface with an interactive distributed-systems hero, while keeping experience, project ownership, and contact details easy to find.
 
-[GitHub](https://github.com/girendra003) · [LinkedIn](https://www.linkedin.com/in/girendra-sinsinwar-ba987a257/) · [Email](mailto:sinsinwargirendra003@gmail.com) · [Resume](public/Girendra-Sinsinwar-Resume.pdf)
+[Live website](https://girendra-sinsinwar.netlify.app) · [Source](https://github.com/girendra003/portfolio) · [GitHub](https://github.com/girendra003) · [LinkedIn](https://www.linkedin.com/in/girendra-sinsinwar-ba987a257/) · [Email](mailto:sinsinwargirendra003@gmail.com) · [Resume](public/Girendra-Sinsinwar-Resume.pdf)
 
 ![Girendra Sinsinwar — portfolio social preview](public/og.png)
 
@@ -123,7 +123,6 @@ Company work is attributed to PACE. Diagrams and project artwork are illustrativ
 
 Netlify settings are included in `netlify.toml`: static output in `out/`, Node.js 22, and the Next.js server adapter disabled for this static export. During Netlify builds, the public site origin defaults to Netlify’s `URL` value unless `NEXT_PUBLIC_SITE_URL` is explicitly supplied.
 
-
 Deploy `out/` to a static host using:
 
 | Setting                  | Value                                          |
@@ -133,13 +132,25 @@ Deploy `out/` to a static host using:
 | Publish directory        | `out`                                          |
 | Build-time configuration | `NEXT_PUBLIC_SITE_URL` set to the final origin |
 
+The live site is [girendra-sinsinwar.netlify.app](https://girendra-sinsinwar.netlify.app), with source at [girendra003/portfolio](https://github.com/girendra003/portfolio). Production `NEXT_PUBLIC_SITE_URL` is configured in Netlify.
+
+The initial release was deployed with the Netlify CLI. Automatic deployments from GitHub are not configured. To publish an update after linking this checkout to the Netlify project:
+
+```sh
+NEXT_PUBLIC_SITE_URL=https://girendra-sinsinwar.netlify.app npm run build
+npm run lint
+npm run typecheck
+python3 scripts/verify_export.py
+npx --yes --package=netlify-cli netlify deploy --prod --dir out --no-build
+```
+
+A fresh checkout can be linked with `npx --yes --package=netlify-cli netlify link` after logging in. Alternatively, connect the GitHub repository in Netlify to enable automatic builds from `main`.
+
 The current asset paths assume deployment at the domain root. A repository subpath such as `https://user.github.io/repository/` is **not configured**: configure Next.js `basePath` and adjust root-relative asset URLs before using that setup. Publishing source code to GitHub does not require deploying the website there.
 
-## Before the first GitHub push
+## Repository hygiene
 
 Include source, `package-lock.json`, documentation, public assets, and `.env.example`. Build output, dependencies, logs, and local environment files are excluded by `.gitignore`.
-
-If retaining local agent memory, add `docs/PROJECT_CONTEXT.md` to `.git/info/exclude` **after initializing Git and before staging files**. Keep personal session memory out of the public repository; preserve the existing `AGENTS.md` instructions.
 
 The downloadable resume is an unchanged copy of the supplied PDF and includes a phone number, although the page does not display it. Review that document before publishing a public repository.
 
